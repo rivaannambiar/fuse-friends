@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuse Friends: three friends, one bomb, zero clue</title>
+<meta name="description" content="A chaotic 3-player online co-op game. One friend can only see outlines, one can't hear, one can't talk. Defuse the bomb together… if you're still friends.">
+<link rel="icon" href="img/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5a8a;--yellow:#ffd166;--mint:#4ecdc4;--lilac:#a98bff;--ink:#2a1440;--cream:#fff7ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:700 17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:radial-gradient(1200px 600px at 20% 10%,#ffb3d1 0%,transparent 60%),radial-gradient(900px 600px at 85% 20%,#a7e9ff 0%,transparent 60%),radial-gradient(900px 700px at 50% 110%,#c8b6ff 0%,transparent 60%),#ffe9f3}
+.sprinkles{position:absolute;inset:0;pointer-events:none}
+.sprinkles i{position:absolute;width:8px;height:26px;border-radius:8px;opacity:.85;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-12vh) rotate(0)}to{transform:translateY(112vh) rotate(540deg)}}
+h1.logo{font:400 clamp(64px,13vw,170px)/.9 Bangers,Impact,sans-serif;margin:0;letter-spacing:3px;color:var(--yellow);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);transform:rotate(-3deg)}
+h1.logo span{color:var(--pink)}
+.tag{font:900 clamp(18px,2.6vw,28px) Nunito,sans-serif;margin:22px 0 6px}
+.sub{max-width:620px;margin:0 auto 26px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:999px;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);font:900 24px Nunito,sans-serif;text-decoration:none;box-shadow:0 8px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--ink)}.btn:active{transform:translateY(4px);box-shadow:0 4px 0 var(--ink)}
+.btn.alt{background:#fff;font-size:18px;padding:12px 24px}
+.buttons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.buddies{display:flex;gap:28px;justify-content:center;align-items:flex-end;margin:10px 0 26px}
+.buddy{width:130px;animation:bob 1.6s ease-in-out infinite}.buddy:nth-child(2){animation-delay:.25s;width:150px}.buddy:nth-child(3){animation-delay:.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.bombmini{position:absolute;right:6%;top:14%;font-size:72px;animation:wob .6s ease-in-out infinite alternate}@keyframes wob{from{transform:rotate(-14deg)}to{transform:rotate(14deg) scale(1.08)}}
+/* sections */
+section{padding:80px 0}
+h2{font:400 clamp(40px,6vw,64px)/1 Bangers,Impact,sans-serif;letter-spacing:2px;margin:0 0 10px;text-align:center}
+.lead{text-align:center;max-width:700px;margin:0 auto 36px;opacity:.85}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 8px 0 var(--ink)}
+.card .ic{font-size:54px;line-height:1}.card h3{font:400 34px Bangers,Impact,sans-serif;letter-spacing:1px;margin:8px 0 4px}
+.card ul{margin:10px 0 0;padding-left:20px}.card li{margin:3px 0}
+.role-hands{background:#fff3cf}.role-eyes{background:#dcfbf8}.role-brain{background:#ffe0ec}
+.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:36px auto 0;font:900 20px Nunito,sans-serif}
+.flow b{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:8px 18px}.flow span{font-size:28px}
+.band{background:var(--ink);color:#fff}
+.band .card{color:var(--ink)}
+.world{overflow:hidden;padding:0}.world .pic{height:150px;display:grid;place-items:center;font-size:72px;border-bottom:4px solid var(--ink)}.world .txt{padding:18px 22px 22px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.keys div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+kbd{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 10px;border-radius:12px;background:var(--yellow);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:900 18px Nunito,sans-serif}
+.faq{max-width:780px;margin:0 auto}.faq details{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:900}
+footer{text-align:center;padding:40px 20px 60px;opacity:.7;font-size:15px}
+.final{text-align:center;background:linear-gradient(135deg,#ff8fb8,#a98bff 50%,#4ecdc4);padding:90px 20px}
+.final h2{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+@media (max-width:600px){.buddy{width:90px}.buddy:nth-child(2){width:105px}.bombmini{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sprinkles" id="sprinkles"></div>
+  <div class="bombmini">💣</div>
+  <div class="buddies" aria-hidden="true">
+    <svg class="buddy" viewBox="0 0 120 140"><use href="#blob" fill="#ffd166"/></svg>
+    <svg class="buddy" viewBox="0 0 120 140"><use href="#blob" fill="#4ecdc4"/></svg>
+    <svg class="buddy" viewBox="0 0 120 140"><use href="#blob" fill="#ff8fb8"/></svg>
+  </div>
+  <h1 class="logo">FUSE <span>FRIENDS</span></h1>
+  <p class="tag">Three friends. One bomb. Nobody has all the information.</p>
+  <p class="sub">One of you can only see outlines. One can't hear a thing. One has the manual but can't say a word. Shout, wave, point and slap your way to a defused bomb… if you're still friends at the end.</p>
+  <div class="buttons"><a class="btn" href="game.html">▶ Play now</a><a class="btn alt" href="#how">How to play</a></div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Pick your blob</h2>
+    <p class="lead">Every round, each friend takes one role. Each role is missing something, so you <b>have</b> to work together.</p>
+    <div class="grid3">
+      <div class="card role-hands"><div class="ic">🖐️</div><h3>The Hands</h3><p>Sees only white outlines: no colours, no lights, no writing.</p><ul><li>✅ The only one who can touch the bomb</li><li>✅ Can feel Braille dots</li><li>✅ Can hear and talk</li><li>❌ Can't see colours or read</li></ul></div>
+      <div class="card role-eyes"><div class="ic">👀</div><h3>The Eyes</h3><p>Sees everything perfectly: every colour, light and number.</p><ul><li>✅ Reads the bomb out loud</li><li>✅ Can talk</li><li>❌ Hears absolutely nothing</li><li>❌ Can't touch the bomb</li></ul></div>
+      <div class="card role-brain"><div class="ic">📖</div><h3>The Brain</h3><p>Holds the bomb manual with every solution in it.</p><ul><li>✅ Can read the manual (press H)</li><li>✅ Can hear everyone</li><li>❌ Can't say a single word</li><li>❌ Can't touch the bomb</li></ul></div>
+    </div>
+    <div class="flow"><b>📖 Brain</b><span>➡️ waves at ➡️</span><b>👀 Eyes</b><span>➡️ tells ➡️</span><b>🖐️ Hands</b><span>➡️ snips!</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Three wild worlds</h2>
+    <p class="lead">Every world brings bigger bombs and new chaos. Clear them all in Campaign, or see how far you get in Endless.</p>
+    <div class="grid3">
+      <div class="card world"><div class="pic" style="background:linear-gradient(#ffb3d1,#ffd166)">🍦</div><div class="txt"><h3>Candy Town</h3><p>Defuse a bomb in the back of a bouncy ice-cream truck. Watch out for honking horns, dark tunnels and potholes.</p></div></div>
+      <div class="card world"><div class="pic" style="background:linear-gradient(#a7e9ff,#ffffff)">🚡</div><div class="txt"><h3>Frosty Peaks</h3><p>A swaying cable car high above the snow. Wind gusts, frozen windows, power flickers and a VERY loud cable.</p></div></div>
+      <div class="card world"><div class="pic" style="background:linear-gradient(#ff9a62,#3a3f8f)">🏴‍☠️</div><div class="txt"><h3>Stormy Seas</h3><p>A rocking pirate ship in a storm. Giant waves, cannon fire, lightning, and something big under the water…</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ways to play</h2>
+    <div class="grid3">
+      <div class="card"><div class="ic">🗺️</div><h3>Campaign</h3><p>Ride through all three worlds. Each bomb has more puzzle modules than the last.</p></div>
+      <div class="card"><div class="ic">♾️</div><h3>Endless</h3><p>Bombs keep coming, each a little faster. How many can your squad survive? Your best score is saved.</p></div>
+      <div class="card"><div class="ic">🛠️</div><h3>Custom</h3><p>The host picks the timer, mistakes allowed, number of modules, how many bombs, the world, and whether hazards are on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f3ecff">
+  <div class="wrap">
+    <h2>Controls</h2>
+    <p class="lead">Use a computer with a microphone. Talking is the whole game!</p>
+    <div class="keys">
+      <div><kbd>V</kbd> Hold to talk</div><div><kbd>WASD</kbd> Walk around</div><div><kbd>Click</kbd> Cut, press, flip (Hands only)</div>
+      <div><kbd>B</kbd> Emote wheel</div><div><kbd>X</kbd> Hold to point</div><div><kbd>G</kbd> Slap a friend</div>
+      <div><kbd>H</kbd> Open the manual (Brain)</div><div><kbd>Space</kbd> Jump</div><div><kbd>Esc</kbd> Menu and settings</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>How many players do I need?</summary><p>Exactly three, each on their own computer. One player makes a room and shares the 4-letter code, or you can join a public room. Want to look around first? Pick "Practice alone" in the lobby.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>No, it runs right in your web browser. Chrome or Edge works best. Allow the microphone when the browser asks.</p></details>
+    <details><summary>Nobody can hear me!</summary><p>Hold <b>V</b> while you talk. If you're the Brain, that's on purpose: you can't talk, so wave, point (X) and use emotes (B) instead. Some school or office networks block voice chat; then you'll have to get creative with pointing and emotes!</p></details>
+    <details><summary>I can't read anything on screen</summary><p>You're probably the Hands. You only see outlines, so ask the Eyes what colours and numbers are on the bomb.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, completely free.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Ready to ruin a friendship?</h2>
+  <p style="color:#fff;font-weight:900;margin:0 0 24px">(In the nicest way possible.)</p>
+  <a class="btn" href="game.html">💣 Play Fuse Friends</a>
+</section>
+<footer>Fuse Friends · free and open source · made by Rivaan Nambiar</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="blob">
+      <ellipse cx="60" cy="88" rx="44" ry="40"/>
+      <ellipse cx="60" cy="50" rx="38" ry="34"/>
+      <ellipse cx="22" cy="92" rx="11" ry="18" />
+      <ellipse cx="98" cy="92" rx="11" ry="18" />
+      <ellipse cx="44" cy="128" rx="13" ry="10"/>
+      <ellipse cx="76" cy="128" rx="13" ry="10"/>
+      <ellipse cx="46" cy="50" rx="11" ry="13" fill="#fff"/><ellipse cx="74" cy="50" rx="11" ry="13" fill="#fff"/>
+      <ellipse cx="48" cy="52" rx="6" ry="8" fill="#1b1530"/><ellipse cx="76" cy="52" rx="6" ry="8" fill="#1b1530"/>
+      <circle cx="50" cy="48" r="2.2" fill="#fff"/><circle cx="78" cy="48" r="2.2" fill="#fff"/>
+      <ellipse cx="33" cy="64" rx="6" ry="3.5" fill="#ff8fb8"/><ellipse cx="87" cy="64" rx="6" ry="3.5" fill="#ff8fb8"/>
+      <ellipse cx="60" cy="68" rx="6" ry="4" fill="#5a1f3a"/>
+      <path d="M60 17 C60 10 60 6 61 2" stroke="#3fa86f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="70" cy="6" rx="10" ry="5" fill="#6fe0a0" transform="rotate(-20 70 6)"/>
+    </g>
+  </defs>
+</svg>
+<script>
+// falling sprinkles
+const box = document.getElementById('sprinkles'), cols = ['#ff5a8a', '#ffd166', '#4ecdc4', '#a98bff', '#7bd389', '#ffffff'];
+for (let i = 0; i < 46; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.background = cols[i % cols.length]; s.style.animationDuration = (6 + Math.random() * 9) + 's'; s.style.animationDelay = (-Math.random() * 15) + 's'; s.style.transform = `rotate(${Math.random() * 180}deg)`; box.appendChild(s); }
+</script>
+</body>
+</html>
